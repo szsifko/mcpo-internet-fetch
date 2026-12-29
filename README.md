@@ -1,2 +1,29 @@
 # internet-fetch
-Small FastAPI service that fetches web pages as plain text with SSRF protection (blocks private/loopback/link-local targets). Used as Open WebUI connector "Internet". Runs on the mcpo host, port 8010.
+
+Small FastAPI service that loads a web page and returns it as plain text.
+Built as an SSRF-safe companion for the Open WebUI connector **Internet**.
+
+## Endpoints
+
+| Route | Description |
+|---|---|
+| `GET /openapi.json` | Static OpenAPI 3.0.3 spec (Open WebUI cannot parse 3.1.x) |
+| `GET /health` | Health check |
+| `GET/POST /fetch?url=...` | Fetch a website; URL also accepted as JSON body `{"url": ...}` |
+
+## Safety
+
+- Only `http`/`https` targets
+- Every hostname (including every redirect hop) is resolved and checked against private, loopback, link-local and reserved IP ranges
+- Redirects followed up to 5 hops, re-validated on each hop
+- Response truncated to 4000 characters
+
+## Deploy (mcpo host, port 8010)
+
+```bash
+git clone https://github.com/szsifko/internet-fetch /opt/internet-fetch && cd /opt/internet-fetch
+docker build -t internet-fetch .
+docker run -d --name internet-fetch --restart unless-stopped -p 8010:8010 internet-fetch
+```
+
+Keep port 8010 LAN-only. Behind nginx it is exposed as `https://ai.zsif.eu/mcpo/internet/`.
