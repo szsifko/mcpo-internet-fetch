@@ -1,4 +1,4 @@
-# internet-fetch
+# mcpo-internet-fetch
 
 Small FastAPI service that loads a web page and returns it as plain text.
 Built as an SSRF-safe companion for the Open WebUI connector **Internet**.
@@ -21,9 +21,9 @@ Built as an SSRF-safe companion for the Open WebUI connector **Internet**.
 ## Deploy (mcpo host, port 8010)
 
 ```bash
-git clone https://github.com/szsifko/internet-fetch /opt/internet-fetch && cd /opt/internet-fetch
-docker build -t internet-fetch .
-docker run -d --name internet-fetch --restart unless-stopped -p 8010:8010 internet-fetch
+git clone https://github.com/szsifko/mcpo-internet-fetch.git /opt/mcpo-internet-fetch && cd /opt/mcpo-internet-fetch
+docker build -t mcpo-internet-fetch .
+docker run -d --name mcpo-internet-fetch --restart unless-stopped -p 8010:8010 mcpo-internet-fetch
 ```
 
 Keep port 8010 LAN-only. Behind nginx it is exposed as `https://ai.zsif.eu/mcpo/internet/`.
